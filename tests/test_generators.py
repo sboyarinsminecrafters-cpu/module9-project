@@ -1,5 +1,7 @@
 from typing import Any
+
 import pytest
+
 from src.generators import card_number_generator, filter_by_currency, transaction_descriptions
 
 # ТЕСТЫ ДЛЯ filter_by_currency
@@ -73,9 +75,7 @@ def test_card_number_generator_range() -> None:
         (9999999999999998, 9999999999999999, 2),
     ],
 )
-def test_card_number_generator_counts(
-    start: int, stop: int, expected_count: int
-) -> None:
+def test_card_number_generator_counts(start: int, stop: int, expected_count: int) -> None:
 
     result = list(card_number_generator(start, stop))
     assert len(result) == expected_count
